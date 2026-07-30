@@ -1,0 +1,390 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Login - Elevate Workforce Solutions</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0f4f8;
+        }
+
+        .login-wrapper {
+            display: flex;
+            width: 900px;
+            min-height: 580px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+
+        .login-left {
+            flex: 1;
+            background: #0d6efd;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+        }
+
+            .login-left h1 {
+                font-family: 'Inter', sans-serif;
+                font-size: 32px;
+                font-weight: 800;
+                margin-bottom: 16px;
+            }
+
+            .login-left p {
+                font-size: 15px;
+                opacity: 0.85;
+                line-height: 1.7;
+                margin-bottom: 30px;
+            }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+            .feature-item i {
+                background: rgba(255,255,255,0.2);
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 13px;
+                flex-shrink: 0;
+            }
+
+        .login-right {
+            flex: 1;
+            background: white;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand {
+            font-family: 'Inter', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            color: #0d6efd;
+            margin-bottom: 8px;
+        }
+
+        .login-right h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+        }
+
+        /* Role Tabs */
+        .role-tabs {
+            display: flex;
+            background: #f0f4f8;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 24px;
+            gap: 4px;
+        }
+
+        .role-tab {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #6c757d;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+            .role-tab.active {
+                background: white;
+                color: #0d6efd;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            }
+
+            .role-tab i {
+                font-size: 15px;
+            }
+
+        .role-hint {
+            font-size: 12px;
+            color: #6c757d;
+            margin-bottom: 16px;
+            padding: 8px 12px;
+            background: #f8f9ff;
+            border-left: 3px solid #0d6efd;
+            border-radius: 4px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            border: 1.5px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+            .form-control:focus {
+                border-color: #0d6efd;
+                box-shadow: 0 0 0 3px rgba(13,110,253,0.1);
+            }
+
+        .input-icon-wrapper {
+            position: relative;
+        }
+
+            .input-icon-wrapper i {
+                position: absolute;
+                right: 14px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #aaa;
+                font-size: 14px;
+            }
+
+        .btn-login {
+            background: #0d6efd;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 13px;
+            font-size: 15px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 8px;
+            transition: background 0.2s;
+        }
+
+            .btn-login:hover {
+                background: #0b5ed7;
+                color: white;
+            }
+
+        .forgot-link {
+            font-size: 13px;
+            color: #0d6efd;
+            text-decoration: none;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+            color: #aaa;
+            font-size: 13px;
+        }
+
+            .divider::before, .divider::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                width: 42%;
+                height: 1px;
+                background: #e0e0e0;
+            }
+
+            .divider::before {
+                left: 0;
+            }
+
+            .divider::after {
+                right: 0;
+            }
+
+        .register-text {
+            text-align: center;
+            font-size: 14px;
+            color: #6c757d;
+            margin-top: 20px;
+        }
+
+            .register-text a {
+                color: #0d6efd;
+                font-weight: 600;
+                text-decoration: none;
+            }
+
+        .remember-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 12px 0;
+        }
+
+            .remember-row label {
+                font-size: 13px;
+                color: #555;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                cursor: pointer;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="login-wrapper">
+        <!-- Left Side -->
+        <div class="login-left">
+            <h1>Find Your Dream Job in Nepal</h1>
+            <p>Connect with top employers and thousands of job opportunities across Nepal.</p>
+
+            <div class="feature-item">
+                <i class="fa fa-briefcase"></i>
+                <span>1,200+ active job listings</span>
+            </div>
+            <div class="feature-item">
+                <i class="fa fa-building"></i>
+                <span>340+ verified companies</span>
+            </div>
+            <div class="feature-item">
+                <i class="fa fa-user-check"></i>
+                <span>8,500+ successful placements</span>
+            </div>
+            <div class="feature-item">
+                <i class="fa fa-shield-alt"></i>
+                <span>Safe & secure platform</span>
+            </div>
+        </div>
+
+        <!-- Right Side -->
+        <div class="login-right">
+            <div class="brand">JobEntry</div>
+            <h2>Welcome back!</h2>
+
+            <!-- Role Tabs -->
+            <div class="role-tabs">
+                <button type="button" class="role-tab active" id="tab-seeker" onclick="switchTab('seeker')">
+                    <i class="fa fa-user"></i> Job Seeker
+                </button>
+                <button type="button" class="role-tab" id="tab-employer" onclick="switchTab('employer')">
+                    <i class="fa fa-building"></i> Employer
+                </button>
+            </div>
+
+            <div class="role-hint" id="role-hint">
+                Sign in to browse and apply for jobs
+            </div>
+
+            <form id="account" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email address</label>
+                    <div class="input-icon-wrapper">
+                        <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                        <i class="fa fa-envelope"></i>
+                    </div>
+                    <span asp-validation-for="Input.Email" class="text-danger" style="font-size:12px;"></span>
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Password</label>
+                    <div class="input-icon-wrapper">
+                        <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="Enter your password" />
+                        <i class="fa fa-lock"></i>
+                    </div>
+                    <span asp-validation-for="Input.Password" class="text-danger" style="font-size:12px;"></span>
+                </div>
+
+                <div class="remember-row">
+                    <label>
+                        <input class="form-check-input" asp-for="Input.RememberMe" />
+                        Remember me
+                    </label>
+                    <a asp-page="./ForgotPassword" class="forgot-link">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn-login" id="login-btn">
+                    <i class="fa fa-sign-in-alt me-2"></i> Sign In as Job Seeker
+                </button>
+
+                <div class="divider">or</div>
+
+                <div class="register-text">
+                    Don't have an account? <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Register here</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function switchTab(role) {
+            const seekerTab = document.getElementById('tab-seeker');
+            const employerTab = document.getElementById('tab-employer');
+            const hint = document.getElementById('role-hint');
+            const btn = document.getElementById('login-btn');
+
+            if (role === 'seeker') {
+                seekerTab.classList.add('active');
+                employerTab.classList.remove('active');
+                hint.textContent = 'Sign in to browse and apply for jobs';
+                btn.innerHTML = '<i class="fa fa-sign-in-alt me-2"></i> Sign In as Job Seeker';
+            } else {
+                employerTab.classList.add('active');
+                seekerTab.classList.remove('active');
+                hint.textContent = 'Sign in to post jobs and manage applications';
+                btn.innerHTML = '<i class="fa fa-sign-in-alt me-2"></i> Sign In as Employer';
+            }
+        }
+    </script>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+
+</body>
+</html>

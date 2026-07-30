@@ -1,0 +1,429 @@
+﻿@using JobPortal.EntityModel
+@{
+    Layout = "_DashboardLayout";
+
+    var recentJobs = ViewBag.RecentJobs as List<JobDescription> ?? new List<JobDescription>();
+    var recentApplications = ViewBag.RecentApplications as List<JobApplication> ?? new List<JobApplication>();
+
+    int totalApplications = ViewBag.TotalApplications ?? 0;
+    int pendingCount = ViewBag.PendingCount ?? 0;
+    int acceptedCount = ViewBag.AcceptedCount ?? 0;
+    int rejectedCount = ViewBag.RejectedCount ?? 0;
+
+    int pendingPct = totalApplications > 0 ? (int)Math.Round((double)pendingCount / totalApplications * 100) : 0;
+    int acceptedPct = totalApplications > 0 ? (int)Math.Round((double)acceptedCount / totalApplications * 100) : 0;
+    int rejectedPct = totalApplications > 0 ? (int)Math.Round((double)rejectedCount / totalApplications * 100) : 0;
+}
+
+<style>
+    .stat-card {
+        border-radius: 16px;
+        padding: 24px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        border: none;
+    }
+
+        .stat-card .icon-bg {
+            position: absolute;
+            right: -10px;
+            bottom: -10px;
+            font-size: 80px;
+            opacity: 0.15;
+        }
+
+        .stat-card .stat-label {
+            font-size: 13px;
+            opacity: 0.85;
+            margin-bottom: 8px;
+        }
+
+        .stat-card .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .stat-card .stat-change {
+            font-size: 12px;
+            margin-top: 8px;
+            opacity: 0.85;
+        }
+
+    .card-purple {
+        background: linear-gradient(135deg, #7c3aed, #a855f7);
+    }
+
+    .card-green {
+        background: linear-gradient(135deg, #059669, #34d399);
+    }
+
+    .card-blue {
+        background: linear-gradient(135deg, #2563eb, #60a5fa);
+    }
+
+    .card-orange {
+        background: linear-gradient(135deg, #ea580c, #fb923c);
+    }
+
+    .section-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #1a1f36;
+        margin-bottom: 16px;
+    }
+
+    .content-card {
+        background: white;
+        border-radius: 16px;
+        padding: 24px;
+        border: none;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .job-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 0;
+        border-bottom: 1px solid #f0f4f8;
+    }
+
+        .job-row:last-child {
+            border-bottom: none;
+        }
+
+    .job-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        margin-right: 14px;
+        flex-shrink: 0;
+    }
+
+    .job-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1a1f36;
+        margin-bottom: 3px;
+    }
+
+    .job-meta {
+        font-size: 12px;
+        color: #6c757d;
+    }
+
+    .badge-pill {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .badge-active {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .badge-closed {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .quick-action {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        border-radius: 14px;
+        border: 2px dashed #e2e8f0;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-decoration: none;
+        color: #1a1f36;
+        gap: 10px;
+    }
+
+        .quick-action:hover {
+            border-color: #7c3aed;
+            background: #faf5ff;
+            color: #7c3aed;
+            text-decoration: none;
+        }
+
+        .quick-action i {
+            font-size: 24px;
+        }
+
+        .quick-action span {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+    .activity-item {
+        display: flex;
+        gap: 14px;
+        padding: 12px 0;
+        border-bottom: 1px solid #f0f4f8;
+        align-items: flex-start;
+    }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+    .activity-dot {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .activity-text {
+        font-size: 13px;
+        color: #374151;
+        line-height: 1.5;
+    }
+
+    .activity-time {
+        font-size: 11px;
+        color: #9ca3af;
+        margin-top: 3px;
+    }
+
+    .progress-custom {
+        height: 8px;
+        border-radius: 10px;
+        background: #f0f4f8;
+        margin-top: 8px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        border-radius: 10px;
+        transition: width 0.6s ease;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 32px;
+        color: #9ca3af;
+        font-size: 13px;
+    }
+</style>
+
+<!-- Stats Row -->
+<div class="row g-3 mb-4">
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card card-purple">
+            <div class="stat-label">Total Jobs Posted</div>
+            <div class="stat-number">@ViewBag.TotalJobs</div>
+            <div class="stat-change"><i class="fa fa-briefcase me-1"></i>All time</div>
+            <i class="fa fa-briefcase icon-bg"></i>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card card-green">
+            <div class="stat-label">Total Applications</div>
+            <div class="stat-number">@ViewBag.TotalApplications</div>
+            <div class="stat-change"><i class="fa fa-file-alt me-1"></i>All time</div>
+            <i class="fa fa-file-alt icon-bg"></i>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card card-blue">
+            <div class="stat-label">Active Listings</div>
+            <div class="stat-number">@ViewBag.ActiveJobs</div>
+            <div class="stat-change"><i class="fa fa-circle me-1"></i>Currently open</div>
+            <i class="fa fa-check-circle icon-bg"></i>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card card-orange">
+            <div class="stat-label">Hired This Month</div>
+            <div class="stat-number">@ViewBag.HiredThisMonth</div>
+            <div class="stat-change"><i class="fa fa-user-check me-1"></i>This month</div>
+            <i class="fa fa-user-check icon-bg"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Jobs + Quick Actions -->
+<div class="row g-3 mb-4">
+    <div class="col-lg-8">
+        <div class="content-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="section-title mb-0">Recent Job Listings</div>
+                <a asp-controller="JobDescription" asp-action="Index"
+                   class="btn btn-sm" style="background:#f5f0ff;color:#7c3aed;border-radius:8px;font-size:13px;">
+                    View All
+                </a>
+            </div>
+
+            @if (recentJobs.Any())
+            {
+                @foreach (var job in recentJobs)
+                {
+                    bool isActive = job.EndDate >= DateTime.Now;
+                    <div class="job-row">
+                        <div class="d-flex align-items-center">
+                            <div class="job-icon" style="background:#f5f0ff;color:#7c3aed;">
+                                <i class="fa fa-briefcase"></i>
+                            </div>
+                            <div>
+                                <div class="job-title">@job.Position</div>
+                                <div class="job-meta">
+                                    <i class="fa fa-tag me-1"></i>@job.SubCategory
+                                    &nbsp;•&nbsp;
+                                    <i class="fa fa-calendar me-1"></i>Deadline: @job.EndDate.ToString("MMM dd, yyyy")
+                                </div>
+                            </div>
+                        </div>
+                        @if (isActive)
+                        {
+                            <span class="badge-pill badge-active">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge-pill badge-closed">Closed</span>
+                        }
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="empty-state">
+                    <i class="fa fa-briefcase" style="font-size:36px;color:#e0d4ff;display:block;margin-bottom:10px;"></i>
+                    No jobs posted yet. <a asp-controller="JobDescription" asp-action="Create" style="color:#7c3aed;">Post your first job!</a>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="content-card h-100">
+            <div class="section-title">Quick Actions</div>
+            <div class="row g-2">
+                <div class="col-6">
+                    <a asp-controller="JobDescription" asp-action="Create" class="quick-action">
+                        <i class="fa fa-plus-circle" style="color:#7c3aed;"></i>
+                        <span>Post a Job</span>
+                    </a>
+                </div>
+                <div class="col-6">
+                    <a asp-controller="Organization" asp-action="Index" class="quick-action">
+                        <i class="fa fa-building" style="color:#059669;"></i>
+                        <span>Organization</span>
+                    </a>
+                </div>
+                <div class="col-6">
+                    <a asp-controller="Category" asp-action="Index" class="quick-action">
+                        <i class="fa fa-tags" style="color:#2563eb;"></i>
+                        <span>Categories</span>
+                    </a>
+                </div>
+                <div class="col-6">
+                    <a asp-controller="Vendor" asp-action="Index" class="quick-action">
+                        <i class="fa fa-store" style="color:#ea580c;"></i>
+                        <span>Vendors</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Applications + Application Stats -->
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="content-card">
+            <div class="section-title">Recent Applications</div>
+
+            @if (recentApplications.Any())
+            {
+                @foreach (var app in recentApplications)
+                {
+                    <div class="activity-item">
+                        <div class="activity-dot" style="background:#f5f0ff;color:#7c3aed;">
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <div>
+                            <div class="activity-text">
+                                New application for <strong>@app.JobDescription?.Position</strong>
+                            </div>
+                            <div class="activity-time">
+                                @app.AppliedDate.ToString("MMM dd, yyyy hh:mm tt")
+                                — <span style="color:@(app.Status == "Accepted" ? "#059669" : app.Status == "Rejected" ? "#ef4444" : "#854d0e");">
+                                    @app.Status
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="empty-state">
+                    <i class="fa fa-file-alt" style="font-size:36px;color:#e0d4ff;display:block;margin-bottom:10px;"></i>
+                    No applications received yet.
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="content-card">
+            <div class="section-title">Application Status Overview</div>
+
+            @if (totalApplications > 0)
+            {
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between">
+                        <span style="font-size:13px;color:#374151;">Pending Review</span>
+                        <span style="font-size:13px;font-weight:600;color:#7c3aed;">@pendingPct%</span>
+                    </div>
+                    <div class="progress-custom">
+                        <div class="progress-fill" style="width:@pendingPct%;background:#7c3aed;"></div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between">
+                        <span style="font-size:13px;color:#374151;">Accepted</span>
+                        <span style="font-size:13px;font-weight:600;color:#059669;">@acceptedPct%</span>
+                    </div>
+                    <div class="progress-custom">
+                        <div class="progress-fill" style="width:@acceptedPct%;background:#059669;"></div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between">
+                        <span style="font-size:13px;color:#374151;">Rejected</span>
+                        <span style="font-size:13px;font-weight:600;color:#ea580c;">@rejectedPct%</span>
+                    </div>
+                    <div class="progress-custom">
+                        <div class="progress-fill" style="width:@rejectedPct%;background:#ea580c;"></div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <i class="fa fa-chart-bar" style="font-size:36px;color:#e0d4ff;display:block;margin-bottom:10px;"></i>
+                    No application data yet.
+                </div>
+            }
+        </div>
+    </div>
+</div>

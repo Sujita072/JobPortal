@@ -1,0 +1,116 @@
+﻿@model JobPortal.Models.VendorViewModel
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<link rel="stylesheet" href="~/dashboardcontent/assets/css/lib/datatable/dataTables.bootstrap.min.css">
+<script src="~/dashboardcontent/assets/js/lib/data-table/datatables.min.js"></script>
+<script src="~/dashboardcontent/assets/js/lib/data-table/dataTables.bootstrap.min.js"></script>
+
+<div class="breadcrumbs">
+    <div class="breadcrumbs-inner">
+        <div class="row m-0">
+            <div class="col-sm-4">
+                <div class="page-header float-left">
+                    <div class="page-title">
+                        <h1>Vendor Organization</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-8">
+                <div class="page-header float-right">
+                    <div class="page-title">
+                        <ol class="breadcrumb text-right">
+
+                            <li><a href="@Url.Action("Index", "Vendor")>Vendor Organization</a></li>
+                            <li class="active">Index</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="content">
+    <div class="animated fadeIn">
+        <div class="row">
+
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <strong class="card-title">Vendor Organization List</strong>
+                        <a asp-action="Create">Create New</a>
+                    </div>
+                    <div class="card-body">
+                        <table id="bootstrap-data-table" class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.VendorName)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.VendorAddress)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.VendorContact)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.VendorEmail)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.VendorLocation)
+                                    </th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.VendorList)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.VendorName)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.VendorAddress)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.VendorContact)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.VendorEmail)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.VendorLocation)
+                                        </td>
+                                        <td>
+                                            @Html.ActionLink("Edit", "Edit", new { id = item.VendorId }) |
+                                            @* @Html.ActionLink("Details", "Details", new { id=item.VendorId }) | *@
+                                            @Html.ActionLink("Delete", "Delete", new { id = item.VendorId })
+                                        </td>
+                                    </tr>
+                                }
+
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+      $(document).ready(function() {
+        $('#bootstrap-data-table').DataTable();
+    } );
+</script>
+
+
+
+

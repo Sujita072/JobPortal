@@ -1,0 +1,166 @@
+﻿@model JobPortal.Models.JobApplicationViewModel
+
+@{
+    ViewData["Title"] = "Apply for Job";
+    Layout = "~/Views/Shared/_CandidateLayout.cshtml";
+}
+
+<style>
+    .page-header-bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .back-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: white;
+        border: 1px solid #e9ecef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6c757d;
+        text-decoration: none;
+    }
+
+        .back-btn:hover {
+            background: #f5f0ff;
+            color: #7c3aed;
+            text-decoration: none;
+        }
+
+    .page-header-bar h2 {
+        font-size: 20px;
+        font-weight: 600;
+        color: #1a1f36;
+        margin: 0;
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 16px;
+        padding: 32px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        max-width: 600px;
+    }
+
+    .job-info-box {
+        background: #f8f5ff;
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin-bottom: 24px;
+        border-left: 4px solid #7c3aed;
+    }
+
+        .job-info-box .position {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1f36;
+        }
+
+        .job-info-box .meta {
+            font-size: 13px;
+            color: #6c757d;
+            margin-top: 4px;
+        }
+
+    .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        border: 1.5px solid #e9ecef;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+
+        .form-control:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124,58,237,0.1);
+        }
+
+    .btn-submit {
+        background: #7c3aed;
+        color: white;
+        border: none;
+        padding: 12px 32px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+        .btn-submit:hover {
+            background: #6d28d9;
+        }
+
+    .btn-cancel {
+        background: #f0f4f8;
+        color: #6c757d;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+        .btn-cancel:hover {
+            background: #e9ecef;
+            color: #374151;
+            text-decoration: none;
+        }
+</style>
+
+<div class="page-header-bar">
+    <a asp-action="Jobs" class="back-btn"><i class="fa fa-arrow-left"></i></a>
+    <h2>Apply for Job</h2>
+</div>
+
+<div class="form-card">
+
+    <div class="job-info-box">
+        <div class="position">@Model.Position</div>
+        <div class="meta">
+            <span><i class="fa fa-money-bill me-1"></i>Rs. @Model.Salary</span>
+            &nbsp;&nbsp;
+            <span><i class="fa fa-calendar me-1"></i>Deadline: @Model.EndDate?.ToString("MMM dd, yyyy")</span>
+        </div>
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger" style="border-radius:10px;margin-bottom:16px;">
+            @TempData["Error"]
+        </div>
+    }
+
+    <form asp-action="Apply" method="post">
+        <input asp-for="JobDescriptionId" type="hidden" />
+
+        <div class="mb-4">
+            <label class="form-label">Cover Letter</label>
+            <textarea asp-for="CoverLetter" class="form-control" rows="6"
+                      placeholder="Write a short cover letter explaining why you are a good fit..."></textarea>
+            <span asp-validation-for="CoverLetter" class="text-danger" style="font-size:12px;"></span>
+        </div>
+
+        <div class="d-flex gap-3">
+            <button type="submit" class="btn-submit">
+                <i class="fa fa-paper-plane me-2"></i> Submit Application
+            </button>
+            <a asp-action="Jobs" class="btn-cancel">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

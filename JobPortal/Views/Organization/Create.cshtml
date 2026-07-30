@@ -1,0 +1,188 @@
+﻿@model JobPortal.Models.OrganizationViewModel
+
+@{
+    ViewData["Title"] = "Create Organization";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<style>
+    .page-header-bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .back-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: white;
+        border: 1px solid #e9ecef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6c757d;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+
+        .back-btn:hover {
+            background: #f5f0ff;
+            color: #7c3aed;
+            text-decoration: none;
+        }
+
+    .page-header-bar h2 {
+        font-size: 20px;
+        font-weight: 600;
+        color: #1a1f36;
+        margin: 0;
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 16px;
+        padding: 32px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        max-width: 700px;
+    }
+
+    .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        border: 1.5px solid #e9ecef;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 14px;
+        transition: border-color 0.2s;
+    }
+
+        .form-control:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124,58,237,0.1);
+        }
+
+    .file-input-wrapper {
+        border: 2px dashed #e0d4ff;
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+        color: #7c3aed;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+        .file-input-wrapper:hover {
+            background: #faf5ff;
+        }
+
+        .file-input-wrapper i {
+            font-size: 28px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .file-input-wrapper span {
+            font-size: 13px;
+            color: #6c757d;
+        }
+
+    .btn-submit {
+        background: #7c3aed;
+        color: white;
+        border: none;
+        padding: 12px 32px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+        .btn-submit:hover {
+            background: #6d28d9;
+        }
+
+    .btn-cancel {
+        background: #f0f4f8;
+        color: #6c757d;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background 0.2s;
+    }
+
+        .btn-cancel:hover {
+            background: #e9ecef;
+            color: #374151;
+            text-decoration: none;
+        }
+</style>
+
+<div class="page-header-bar">
+    <a asp-action="Index" class="back-btn"><i class="fa fa-arrow-left"></i></a>
+    <h2>Add Organization</h2>
+</div>
+
+<div class="form-card">
+    <form asp-action="Create" enctype="multipart/form-data">
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Organization Name</label>
+                <input asp-for="OrgName" class="form-control" placeholder="Enter organization name" />
+                <span asp-validation-for="OrgName" class="text-danger" style="font-size:12px;"></span>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Location</label>
+                <input asp-for="OrgLocation" class="form-control" placeholder="e.g. Kathmandu" />
+                <span asp-validation-for="OrgLocation" class="text-danger" style="font-size:12px;"></span>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Email Address</label>
+                <input asp-for="OrgEmail" class="form-control" placeholder="org@example.com" />
+                <span asp-validation-for="OrgEmail" class="text-danger" style="font-size:12px;"></span>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Contact Number</label>
+                <input asp-for="OrgContact" class="form-control" placeholder="+977 ..." />
+                <span asp-validation-for="OrgContact" class="text-danger" style="font-size:12px;"></span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Address</label>
+            <input asp-for="OrgAddress" class="form-control" placeholder="Full address" />
+            <span asp-validation-for="OrgAddress" class="text-danger" style="font-size:12px;"></span>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Organization Logo</label>
+            <div class="file-input-wrapper">
+                <i class="fa fa-cloud-upload-alt"></i>
+                <span>Click to upload logo image</span><br />
+                <input type="file" name="file" style="margin-top:10px;" />
+            </div>
+        </div>
+
+        <div class="d-flex gap-3">
+            <button type="submit" class="btn-submit">
+                <i class="fa fa-check me-2"></i> Create Organization
+            </button>
+            <a asp-action="Index" class="btn-cancel">Cancel</a>
+        </div>
+
+    </form>
+</div>

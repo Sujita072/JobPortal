@@ -1,0 +1,129 @@
+﻿@model JobPortal.Models.CategoryViewModel
+
+@{
+    ViewData["Title"] = "Create Category";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<style>
+    .page-header-bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .back-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: white;
+        border: 1px solid #e9ecef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6c757d;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+
+        .back-btn:hover {
+            background: #f5f0ff;
+            color: #7c3aed;
+            text-decoration: none;
+        }
+
+    .page-header-bar h2 {
+        font-size: 20px;
+        font-weight: 600;
+        color: #1a1f36;
+        margin: 0;
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 16px;
+        padding: 32px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        max-width: 500px;
+    }
+
+    .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        border: 1.5px solid #e9ecef;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 14px;
+        transition: border-color 0.2s;
+    }
+
+        .form-control:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124,58,237,0.1);
+        }
+
+    .btn-submit {
+        background: #7c3aed;
+        color: white;
+        border: none;
+        padding: 12px 32px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+        .btn-submit:hover {
+            background: #6d28d9;
+        }
+
+    .btn-cancel {
+        background: #f0f4f8;
+        color: #6c757d;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+        .btn-cancel:hover {
+            background: #e9ecef;
+            color: #374151;
+            text-decoration: none;
+        }
+</style>
+
+<div class="page-header-bar">
+    <a asp-action="Index" class="back-btn"><i class="fa fa-arrow-left"></i></a>
+    <h2>Add Category</h2>
+</div>
+
+<div class="form-card">
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="mb-4">
+            <label class="form-label">Category Name</label>
+            <input asp-for="CategoryName" class="form-control" placeholder="e.g. Information Technology" />
+            <span asp-validation-for="CategoryName" class="text-danger" style="font-size:12px;"></span>
+        </div>
+        <div class="d-flex gap-3">
+            <button type="submit" class="btn-submit">
+                <i class="fa fa-check me-2"></i> Create Category
+            </button>
+            <a asp-action="Index" class="btn-cancel">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

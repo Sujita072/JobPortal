@@ -1,0 +1,197 @@
+﻿@model JobPortal.Models.JobApplicationViewModel
+
+@{
+    ViewData["Title"] = "Candidate Dashboard";
+    Layout = "~/Views/Shared/_CandidateLayout.cshtml";
+}
+
+<style>
+    .stat-card {
+        border-radius: 16px;
+        padding: 24px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        border: none;
+    }
+
+        .stat-card .icon-bg {
+            position: absolute;
+            right: -10px;
+            bottom: -10px;
+            font-size: 80px;
+            opacity: 0.15;
+        }
+
+        .stat-card .stat-label {
+            font-size: 13px;
+            opacity: 0.85;
+            margin-bottom: 8px;
+        }
+
+        .stat-card .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+    .card-purple {
+        background: linear-gradient(135deg, #7c3aed, #a855f7);
+    }
+
+    .card-green {
+        background: linear-gradient(135deg, #059669, #34d399);
+    }
+
+    .card-blue {
+        background: linear-gradient(135deg, #2563eb, #60a5fa);
+    }
+
+    .content-card {
+        background: white;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .section-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #1a1f36;
+        margin-bottom: 16px;
+    }
+
+    .badge-pending {
+        background: #fef9c3;
+        color: #854d0e;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+
+    .badge-accepted {
+        background: #dcfce7;
+        color: #166534;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+
+    .badge-rejected {
+        background: #fee2e2;
+        color: #991b1b;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+
+    .btn-purple {
+        background: #7c3aed;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .btn-purple:hover {
+            background: #6d28d9;
+            color: white;
+            text-decoration: none;
+        }
+</style>
+
+<!-- Stats -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card card-purple">
+            <div class="stat-label">Total Applications</div>
+            <div class="stat-number">@Model.JobApplicationList.Count</div>
+            <i class="fa fa-file-alt icon-bg"></i>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card card-green">
+            <div class="stat-label">Accepted</div>
+            <div class="stat-number">@Model.JobApplicationList.Count(x => x.Status == "Accepted")</div>
+            <i class="fa fa-check-circle icon-bg"></i>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card card-blue">
+            <div class="stat-label">Pending</div>
+            <div class="stat-number">@Model.JobApplicationList.Count(x => x.Status == "Pending")</div>
+            <i class="fa fa-clock icon-bg"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Applications -->
+<div class="content-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="section-title mb-0">Recent Applications</div>
+        <a asp-action="Jobs" class="btn-purple"><i class="fa fa-search"></i> Browse Jobs</a>
+    </div>
+
+    @if (Model.JobApplicationList != null && Model.JobApplicationList.Any())
+    {
+        <table style="width:100%;border-collapse:collapse;">
+            <thead>
+                <tr style="background:#f8f5ff;">
+                    <th style="padding:12px 16px;font-size:12px;font-weight:600;color:#7c3aed;text-transform:uppercase;">#</th>
+                    <th style="padding:12px 16px;font-size:12px;font-weight:600;color:#7c3aed;text-transform:uppercase;">Position</th>
+                    <th style="padding:12px 16px;font-size:12px;font-weight:600;color:#7c3aed;text-transform:uppercase;">Applied Date</th>
+                    <th style="padding:12px 16px;font-size:12px;font-weight:600;color:#7c3aed;text-transform:uppercase;">Status</th>
+                    <th style="padding:12px 16px;font-size:12px;font-weight:600;color:#7c3aed;text-transform:uppercase;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    int i = 1;
+                }
+                @foreach (var item in Model.JobApplicationList)
+                {
+                    <tr style="border-bottom:1px solid #f0f4f8;">
+                        <td style="padding:14px 16px;color:#9ca3af;font-size:13px;">@i</td>
+                        <td style="padding:14px 16px;font-weight:600;color:#1a1f36;">@item.JobDescription?.Position</td>
+                        <td style="padding:14px 16px;font-size:13px;color:#6c757d;">@item.AppliedDate.ToString("MMM dd, yyyy")</td>
+                        <td style="padding:14px 16px;">
+                            @if (item.Status == "Accepted")
+                            {
+                                <span class="badge-accepted">Accepted</span>
+                            }
+                            else if (item.Status == "Rejected")
+                            {
+                                <span class="badge-rejected">Rejected</span>
+                            }
+                            else
+                            {
+                                <span class="badge-pending">Pending</span>
+                            }
+                        </td>
+                        <td style="padding:14px 16px;">
+                            <a asp-action="Withdraw" asp-route-id="@item.JobApplicationId"
+                               onclick="return confirm('Withdraw this application?')"
+                               style="background:#fff0f0;color:#ef4444;border:none;padding:6px 14px;border-radius:8px;font-size:12px;font-weight:500;text-decoration:none;">
+                                <i class="fa fa-times"></i> Withdraw
+                            </a>
+                        </td>
+                    </tr>
+                    i++;
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div style="text-align:center;padding:48px 20px;color:#6c757d;">
+            <i class="fa fa-file-alt" style="font-size:48px;color:#e0d4ff;margin-bottom:16px;display:block;"></i>
+            <p style="font-size:15px;font-weight:500;color:#374151;margin-bottom:8px;">No applications yet</p>
+            <p style="font-size:13px;">Browse jobs and start applying!</p>
+        </div>
+    }
+</div>

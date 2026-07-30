@@ -1,0 +1,215 @@
+﻿@model JobPortal.Models.JobDescriptionViewModel
+
+@{
+    ViewData["Title"] = "Post a Job";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<style>
+    .page-header-bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .back-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: white;
+        border: 1px solid #e9ecef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6c757d;
+        text-decoration: none;
+    }
+
+        .back-btn:hover {
+            background: #f5f0ff;
+            color: #7c3aed;
+            text-decoration: none;
+        }
+
+    .page-header-bar h2 {
+        font-size: 20px;
+        font-weight: 600;
+        color: #1a1f36;
+        margin: 0;
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 16px;
+        padding: 32px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .section-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #7c3aed;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 16px;
+        margin-top: 24px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #f5f0ff;
+    }
+
+    .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        border: 1.5px solid #e9ecef;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+
+        .form-control:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124,58,237,0.1);
+        }
+
+    .form-select {
+        border: 1.5px solid #e9ecef;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+
+        .form-select:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124,58,237,0.1);
+        }
+
+    .btn-submit {
+        background: #7c3aed;
+        color: white;
+        border: none;
+        padding: 12px 32px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+        .btn-submit:hover {
+            background: #6d28d9;
+        }
+
+    .btn-cancel {
+        background: #f0f4f8;
+        color: #6c757d;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+        .btn-cancel:hover {
+            background: #e9ecef;
+            color: #374151;
+            text-decoration: none;
+        }
+</style>
+
+<div class="page-header-bar">
+    <a asp-action="Index" class="back-btn"><i class="fa fa-arrow-left"></i></a>
+    <h2>Post a Job</h2>
+</div>
+
+<div class="form-card">
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="section-label">Job Details</div>
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Vendor / Organization</label>
+                @Html.DropDownListFor(model => model.VendorOrgId, Model.VendorList, "-- Select Vendor --", new { @class = "form-select" })
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Category</label>
+                @Html.DropDownListFor(model => model.CategoryId, Model.CategoryList, "-- Select Category --", new { @class = "form-select" })
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Position</label>
+                <input asp-for="Position" class="form-control" placeholder="e.g. Software Engineer" />
+                <span asp-validation-for="Position" class="text-danger" style="font-size:12px;"></span>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Sub Category</label>
+                <input asp-for="SubCategory" class="form-control" placeholder="e.g. Frontend" />
+                <span asp-validation-for="SubCategory" class="text-danger" style="font-size:12px;"></span>
+            </div>
+        </div>
+
+        <div class="section-label">Requirements</div>
+        <div class="row g-3 mb-3">
+            <div class="col-md-4">
+                <label class="form-label">Education</label>
+                <input asp-for="Education" class="form-control" placeholder="e.g. Bachelor's" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Level</label>
+                <input asp-for="Level" class="form-control" placeholder="e.g. Mid-level" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Experience (years)</label>
+                <input asp-for="Experience" class="form-control" placeholder="e.g. 2" />
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label class="form-label">No. of Vacancy</label>
+                <input asp-for="NoOfVacancy" class="form-control" placeholder="e.g. 3" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Salary</label>
+                <input asp-for="Salary" class="form-control" placeholder="e.g. Rs. 50,000" />
+            </div>
+        </div>
+
+        <div class="section-label">Schedule</div>
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Start Date</label>
+                <input asp-for="StartDate" type="date" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">End Date</label>
+                <input asp-for="EndDate" type="date" class="form-control" />
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Job Description</label>
+            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Describe the job role and responsibilities..."></textarea>
+        </div>
+
+        <div class="d-flex gap-3">
+            <button type="submit" class="btn-submit">
+                <i class="fa fa-check me-2"></i> Post Job
+            </button>
+            <a asp-action="Index" class="btn-cancel">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+ 
